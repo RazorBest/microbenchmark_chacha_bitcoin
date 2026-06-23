@@ -1,0 +1,21 @@
+[package]
+name = "microbenchmark_chacha"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[dev-dependencies]
+criterion = "0.8.2"
+
+[[bench]]
+name = "xor_benchmark"
+harness = false
+
+[build]
+rustflags = ["-C", "target-cpu=native"]
+
+[profile.release]
+# Optional: helps optimize across crate boundaries
+lto = "fat"
+codegen-units = 1
